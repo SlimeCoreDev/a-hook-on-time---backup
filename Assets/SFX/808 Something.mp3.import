@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://ctgxcl760v38w"
+path="res://.godot/imported/808 Something.mp3-7feedc9de3e3ec1c2be9c07c3a53d893.mp3str"
+
+[deps]
+
+source_file="res://Assets/SFX/808 Something.mp3"
+dest_files=["res://.godot/imported/808 Something.mp3-7feedc9de3e3ec1c2be9c07c3a53d893.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

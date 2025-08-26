@@ -1,0 +1,21 @@
+[gd_scene load_steps=3 format=3 uid="uid://geyc0t13wrvi"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_vdwqb"]
+size = Vector3(0.1, 0.1, 0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ffyfn"]
+size = Vector3(0.1, 0.3, 0.1)
+
+[node name="Grappling Gun" type="Node3D"]
+
+[node name="Rope Start Point" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.0283687)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.2)
+mesh = SubResource("BoxMesh_vdwqb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -1, -8.74228e-08, 0, 8.74228e-08, -1, 0, -0.2, 0)
+mesh = SubResource("BoxMesh_ffyfn")
+skeleton = NodePath("../MeshInstance3D")

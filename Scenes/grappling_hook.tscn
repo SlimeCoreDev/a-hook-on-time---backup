@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://cmty6n3fvund1"]
+
+[ext_resource type="Script" uid="uid://bmdkt4nfo7y4y" path="res://Scenes/grappling_hook.gd" id="1_30ksf"]
+[ext_resource type="PackedScene" uid="uid://b3qdjdifq1wkc" path="res://Scenes/rope.tscn" id="2_iay3k"]
+
+[node name="Grappling_Hook" type="Node3D" node_paths=PackedStringArray("rope")]
+script = ExtResource("1_30ksf")
+rope = NodePath("Rope")
+
+[node name="RayCast3D" type="RayCast3D" parent="."]
+target_position = Vector3(0, 0, -50)
+
+[node name="Rope" parent="." instance=ExtResource("2_iay3k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
+visible = false

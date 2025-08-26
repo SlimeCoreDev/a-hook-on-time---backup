@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://b1ddq8elsi8qy"
+path="res://.godot/imported/walking sfx.mp3-a1b67a426cb9fb3f5ff3a56426aa2b02.mp3str"
+
+[deps]
+
+source_file="res://Assets/SFX/walking sfx.mp3"
+dest_files=["res://.godot/imported/walking sfx.mp3-a1b67a426cb9fb3f5ff3a56426aa2b02.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

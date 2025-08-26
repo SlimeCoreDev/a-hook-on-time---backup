@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://omy75fhsd8pe"
+path="res://.godot/imported/A happy song I hope (More like an abomination).mp3-45f7fd48372491663da694ec3fb81b00.mp3str"
+
+[deps]
+
+source_file="res://Assets/SFX/A happy song I hope (More like an abomination).mp3"
+dest_files=["res://.godot/imported/A happy song I hope (More like an abomination).mp3-45f7fd48372491663da694ec3fb81b00.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

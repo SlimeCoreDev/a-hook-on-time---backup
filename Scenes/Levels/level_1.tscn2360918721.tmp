@@ -1,0 +1,123 @@
+[gd_scene load_steps=8 format=3 uid="uid://du4svc3if6sv2"]
+
+[ext_resource type="PackedScene" uid="uid://cf676qde5tmx4" path="res://Scenes/player.tscn" id="1_tlcug"]
+[ext_resource type="PackedScene" uid="uid://c0qh484dntl44" path="res://Scenes/enemy_melee_v_1.tscn" id="4_iixi8"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_seteq"]
+sky_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
+ground_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
+
+[sub_resource type="Sky" id="Sky_tlcug"]
+sky_material = SubResource("ProceduralSkyMaterial_seteq")
+
+[sub_resource type="Environment" id="Environment_4dpyx"]
+background_mode = 2
+sky = SubResource("Sky_tlcug")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_seteq"]
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_cyadu"]
+vertices = PackedVector3Array(-20.55, 0.6, -22.85, -18.55, 0.6, -22.85, -18.55, 0.6, -30.35, -21.8, 0.6, -21.6, -38.8, 0.6, -30.35, -38.8, 0.6, 5.9, -21.8, 0.6, 5.9, -13.05, 0.6, -22.1, -12.8, 0.6, -20.6, -11.3, 0.6, -20.6, -11.05, 0.6, -22.1, -14.05, 0.6, -22.85, -10.05, 0.6, -22.85, -5.3, 0.6, -30.35, -5.3, 0.6, -22.85, -3.3, 0.6, -22.85, -2.05, 0.6, -21.6, 12.7, 0.6, -30.35, -2.05, 0.6, -10.85, 12.7, 0.6, -10.85, 15.2, 0.6, -10.6, 15.95, 0.6, -9.6, 40.95, 0.6, -7.6, 40.95, 0.6, -30.35, 15.95, 0.6, -7.6, -11.05, 0.6, -19.35, -13.05, 0.6, -19.35, -10.05, 0.6, -10.85, -6.3, 0.6, -10.85, -6.3, 0.6, -18.6, -10.05, 0.6, -18.6, -12.8, 0.6, -8.6, -11.3, 0.6, -8.6, -11.05, 0.6, -10.1, -13.05, 0.6, -10.1, -14.05, 0.6, -18.6, -17.55, 0.6, -18.6, -17.55, 0.6, -10.85, -14.05, 0.6, -10.85, -13.05, 0.6, -7.35, -10.55, 0.6, -6.85, -14.05, 0.6, -6.6, -17.55, 0.6, -6.6, -17.55, 0.6, 3.15, -8.55, 0.6, -6.6, -8.8, 0.6, 3.15, 15.95, 0.6, 20.15, 40.95, 0.6, 20.15, -4.3, 0.6, 3.15, -4.05, 0.6, -6.6, -2.3, 0.6, 3.4, -1.55, 0.6, 4.4, 11.7, 0.6, 5.65, 11.7, 0.6, -6.6, -1.55, 0.6, 5.9, -1.55, 0.6, 19.15, 11.7, 0.6, 19.15, -2.55, 0.6, 36.4, -2.55, 0.6, 23.4, -4.55, 0.6, 23.4, -5.8, 0.6, 22.15, -20.55, 0.6, 7.4, -5.8, 0.6, 7.4, -38.8, 0.6, 36.4, 15.2, 0.6, 23.15, 12.7, 0.6, 23.4, 12.7, 0.6, 36.4, 15.95, 0.6, 22.15, 40.95, 0.6, 36.4)
+polygons = [PackedInt32Array(2, 1, 0), PackedInt32Array(0, 3, 2), PackedInt32Array(2, 3, 4), PackedInt32Array(6, 5, 3), PackedInt32Array(3, 5, 4), PackedInt32Array(8, 7, 9), PackedInt32Array(9, 7, 10), PackedInt32Array(11, 1, 2), PackedInt32Array(7, 11, 10), PackedInt32Array(10, 11, 12), PackedInt32Array(12, 11, 2), PackedInt32Array(12, 2, 13), PackedInt32Array(13, 14, 12), PackedInt32Array(15, 14, 13), PackedInt32Array(15, 13, 16), PackedInt32Array(16, 13, 17), PackedInt32Array(18, 16, 19), PackedInt32Array(19, 16, 17), PackedInt32Array(20, 19, 17), PackedInt32Array(20, 17, 21), PackedInt32Array(21, 17, 23), PackedInt32Array(21, 23, 22), PackedInt32Array(22, 24, 21), PackedInt32Array(9, 25, 8), PackedInt32Array(8, 25, 26), PackedInt32Array(30, 29, 27), PackedInt32Array(27, 29, 28), PackedInt32Array(31, 34, 32), PackedInt32Array(32, 34, 33), PackedInt32Array(38, 37, 35), PackedInt32Array(35, 37, 36), PackedInt32Array(26, 25, 30), PackedInt32Array(33, 34, 38), PackedInt32Array(33, 38, 27), PackedInt32Array(27, 38, 35), PackedInt32Array(27, 35, 26), PackedInt32Array(27, 26, 30), PackedInt32Array(39, 31, 32), PackedInt32Array(32, 40, 39), PackedInt32Array(39, 40, 41), PackedInt32Array(43, 42, 41), PackedInt32Array(40, 44, 41), PackedInt32Array(41, 44, 45), PackedInt32Array(41, 45, 43), PackedInt32Array(24, 22, 46), PackedInt32Array(46, 22, 47), PackedInt32Array(45, 44, 48), PackedInt32Array(48, 44, 49), PackedInt32Array(50, 48, 49), PackedInt32Array(50, 49, 51), PackedInt32Array(51, 49, 53), PackedInt32Array(51, 53, 52), PackedInt32Array(52, 54, 51), PackedInt32Array(55, 54, 56), PackedInt32Array(56, 54, 52), PackedInt32Array(59, 58, 57), PackedInt32Array(60, 59, 57), PackedInt32Array(5, 6, 61), PackedInt32Array(61, 62, 60), PackedInt32Array(60, 57, 61), PackedInt32Array(61, 57, 5), PackedInt32Array(5, 57, 63), PackedInt32Array(65, 64, 66), PackedInt32Array(64, 67, 66), PackedInt32Array(66, 67, 68), PackedInt32Array(68, 67, 47), PackedInt32Array(67, 46, 47), PackedInt32Array(58, 65, 57), PackedInt32Array(57, 65, 66)]
+agent_radius = 1.5
+
+[node name="Level 1" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_4dpyx")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.866025, -0.433013, 0.25, 0, 0.5, 0.866025, -0.5, 0.75, -0.433013, 0, 0, 0)
+shadow_enabled = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(7.7, 0, 0, 0, 0.3, 0, 0, 0, 6.3, 0, 0, 0)
+visible = false
+mesh = SubResource("BoxMesh_seteq")
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="."]
+navigation_mesh = SubResource("NavigationMesh_cyadu")
+navigation_layers = 3
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="NavigationRegion3D"]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, -11.2, 0.6, -18.2)
+use_collision = true
+collision_layer = 3
+collision_mask = 3
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="NavigationRegion3D/CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1.8, 0, 0, 0, 1, -1.7, 0.3, 0.7)
+size = Vector3(0.2, 1, 2.6)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="NavigationRegion3D/CSGCombiner3D"]
+transform = Transform3D(-4.37114e-08, -7.86805e-08, -1, 4.37114e-08, 1.8, -4.37114e-08, 1, -7.86805e-08, -4.37114e-08, -0.15, 0.3, -0.5)
+size = Vector3(0.2, 1, 2.9)
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="NavigationRegion3D/CSGCombiner3D/CSGBox3D3"]
+transform = Transform3D(-4.37096e-08, -0.999978, 8.5673e-08, 0.99998, -4.37092e-08, 2.4478e-08, -3.49696e-08, 1.22389e-07, 0.699986, -5.96046e-08, -0.549999, 0)
+operation = 2
+radius = 0.9
+height = 0.9
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="NavigationRegion3D/CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1.8, 0, 0, 0, 1, 1.4, 0.3, 0.7)
+size = Vector3(0.2, 1, 2.6)
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="NavigationRegion3D/CSGCombiner3D"]
+transform = Transform3D(-4.37114e-08, -7.86805e-08, -1, 4.37114e-08, 1.8, -4.37114e-08, 1, -7.86805e-08, -4.37114e-08, -0.15, 0.3, 1.9)
+size = Vector3(0.2, 1, 2.9)
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="NavigationRegion3D/CSGCombiner3D/CSGBox3D5"]
+transform = Transform3D(-4.37096e-08, -0.999978, 8.5673e-08, 0.99998, -4.37092e-08, 2.4478e-08, -3.49696e-08, 1.22389e-07, 0.699986, 0, -0.549999, 0)
+operation = 2
+radius = 0.9
+height = 0.9
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="NavigationRegion3D/CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1.8, 0, 0, 0, 1, -1.7, 0.3, 3.3)
+size = Vector3(0.2, 1, 2.6)
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="NavigationRegion3D/CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1.8, 0, 0, 0, 1, 5, 0.3, 3.3)
+size = Vector3(0.2, 1, 3)
+
+[node name="CSGBox3D8" type="CSGBox3D" parent="NavigationRegion3D/CSGCombiner3D"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1.8, 0, 1, 0, -4.37114e-08, 3.2, 0.3, 1.9)
+size = Vector3(0.2, 1, 3.4)
+
+[node name="CSGBox3D9" type="CSGBox3D" parent="NavigationRegion3D/CSGCombiner3D"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1.8, 0, 1, 0, -4.37114e-08, -0.0999999, 0.3, 4.7)
+size = Vector3(0.2, 1, 3.4)
+
+[node name="CSGBox3D10" type="CSGBox3D" parent="NavigationRegion3D/CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1.8, 0, 0, 0, 1, 5, 0.3, 3.4)
+size = Vector3(0.2, 1, 3)
+
+[node name="CSGBox3D11" type="CSGBox3D" parent="NavigationRegion3D/CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1.8, 0, 0, 0, 1, 5, 0.3, 6.45)
+size = Vector3(0.2, 1, 3.1)
+
+[node name="CSGBox3D12" type="CSGBox3D" parent="NavigationRegion3D/CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1.8, 0, 0, 0, 1, 1.5, 0.3, 6.4)
+size = Vector3(0.2, 1, 3.2)
+
+[node name="CSGBox3D13" type="CSGBox3D" parent="NavigationRegion3D/CSGCombiner3D"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1.8, 0, 1, 0, -4.37114e-08, 3.25, 0.3, 7.9)
+size = Vector3(0.2, 1, 3.3)
+
+[node name="Floor" type="CSGBox3D" parent="NavigationRegion3D"]
+transform = Transform3D(1, 0, 0, 0, 0.2, 0, 0, 0, 1, 1.05, 0, 3.05)
+use_collision = true
+collision_layer = 3
+collision_mask = 3
+size = Vector3(82.7, 1, 69.8)
+
+[node name="Player" parent="." node_paths=PackedStringArray("world_node") groups=["player"] instance=ExtResource("1_tlcug")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.7, 1.7, -24.3)
+world_node = NodePath("..")
+
+[node name="Enemy_Melee_V1" parent="." instance=ExtResource("4_iixi8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.6, 1.1, -25.8)
+player_path = NodePath("../Player")

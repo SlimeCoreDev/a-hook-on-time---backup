@@ -1,0 +1,62 @@
+[gd_scene load_steps=10 format=3 uid="uid://c0qh484dntl44"]
+
+[ext_resource type="Script" uid="uid://bmt2mbljqlhnh" path="res://Scenes/enemy_melee_v_1.gd" id="1_gyng3"]
+[ext_resource type="PackedScene" uid="uid://dh508mwjg1uqi" path="res://Scenes/enemy_katana.tscn" id="2_28smj"]
+[ext_resource type="AudioStream" uid="uid://dlb0542xh2av1" path="res://Assets/SFX/cut.mp3" id="3_wpx1f"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_4gyqm"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7xaro"]
+transparency = 1
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_7k104"]
+material = SubResource("StandardMaterial3D_7xaro")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_28smj"]
+transparency = 1
+albedo_color = Color(1, 1, 0, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_28smj"]
+material = SubResource("StandardMaterial3D_28smj")
+top_radius = 0.2
+bottom_radius = 0.2
+height = 0.5
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_28smj"]
+radius = 20.0
+
+[node name="Enemy_Melee_V1" type="CharacterBody3D" groups=["enemy"]]
+script = ExtResource("1_gyng3")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CapsuleShape3D_4gyqm")
+
+[node name="EnemyModel" type="MeshInstance3D" parent="."]
+mesh = SubResource("CapsuleMesh_7k104")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="EnemyModel"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0.6, -0.3)
+mesh = SubResource("CylinderMesh_28smj")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
+
+[node name="Neck" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+
+[node name="Enemy_Katana" parent="Neck" instance=ExtResource("2_28smj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4, -0.9)
+
+[node name="Stagger Timer" type="Timer" parent="."]
+
+[node name="Agression Zone" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Agression Zone"]
+shape = SubResource("SphereShape3D_28smj")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("3_wpx1f")
+
+[connection signal="finish_attacking" from="Neck/Enemy_Katana" to="." method="_on_enemy_katana_finish_attacking"]
+[connection signal="timeout" from="Stagger Timer" to="." method="_on_stagger_timer_timeout"]
+[connection signal="body_entered" from="Agression Zone" to="." method="_on_agression_zone_body_entered"]

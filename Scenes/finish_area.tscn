@@ -1,0 +1,35 @@
+[gd_scene load_steps=5 format=3 uid="uid://jd305tovxx8x"]
+
+[sub_resource type="GDScript" id="GDScript_6rltg"]
+script/source = "extends Area3D
+
+@export var next_level : PackedScene
+
+func _on_body_entered(body: Node3D) -> void:
+	if body.is_in_group(\"player\"):
+		if next_level:
+			get_tree().call_deferred(\"change_scene_to_packed\",next_level)
+	
+"
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6rltg"]
+size = Vector3(2, 0.4, 2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6rltg"]
+albedo_color = Color(0, 1, 1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6rltg"]
+material = SubResource("StandardMaterial3D_6rltg")
+size = Vector3(2, 0.4, 2)
+
+[node name="Finish Area" type="Area3D"]
+script = SubResource("GDScript_6rltg")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.49012e-08, 0)
+shape = SubResource("BoxShape3D_6rltg")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_6rltg")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

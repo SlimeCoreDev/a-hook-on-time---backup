@@ -1,0 +1,24 @@
+[gd_scene load_steps=6 format=3 uid="uid://gr25vpaeirpg"]
+
+[ext_resource type="Script" uid="uid://cocrapfmtoc1l" path="res://Scenes/enemy.gd" id="1_hghv2"]
+[ext_resource type="AudioStream" uid="uid://dlb0542xh2av1" path="res://Assets/SFX/cut.mp3" id="2_1f0kj"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7xaro"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_7k104"]
+material = SubResource("StandardMaterial3D_7xaro")
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_4gyqm"]
+
+[node name="Enemy" type="CharacterBody3D" groups=["enemy"]]
+script = ExtResource("1_hghv2")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("CapsuleMesh_7k104")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CapsuleShape3D_4gyqm")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("2_1f0kj")
